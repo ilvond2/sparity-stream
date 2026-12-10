@@ -64,3 +64,17 @@ test('rejects non-integer status values', () => {
     assert.match(result.reason, /status/);
   }
 });
+
+test('rejects optional fields with wrong types', () => {
+  const host = parseLine('{"ts":"t","event":"connect","session":"s","host":4}', 11);
+  assert.equal(isParseIssue(host), true);
+  if (isParseIssue(host)) {
+    assert.match(host.reason, /host/);
+  }
+
+  const message = parseLine('{"ts":"t","event":"error","session":"s","message":false}', 12);
+  assert.equal(isParseIssue(message), true);
+  if (isParseIssue(message)) {
+    assert.match(message.reason, /message/);
+  }
+});
